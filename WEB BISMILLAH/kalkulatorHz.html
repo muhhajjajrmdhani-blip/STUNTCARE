@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kalkulator HAZ - STUNTCARE</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+            /* Header */
+      header.site-header {
+        background: transparent;
+        padding: 18px 0;
+      }
+      .header-inner {
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        border: 1px solid rgba(0,0,0,0.04);
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .brand img {
+        height: 48px;
+        width: auto;
+        display: block;
+      }
+      .brand span {
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .nav {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .nav a {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--accent);
+        box-shadow: 0 6px 16px rgba(231,59,59,0.12);
+        transition: all 0.2s;
+      }
+      .nav a:hover {
+        box-shadow: 0 8px 20px rgba(231,59,59,0.18);
+        transform: translateY(-2px);
+      }
+      .nav a.active {
+        box-shadow: 0 8px 20px rgba(231,59,59,0.18);
+      }
+
+      /* nav buttons (red pill) tetap digunakan */
+      .header-inner .nav{
+        display:flex;
+        gap:12px;
+        align-items:center;
+      }
+      .header-inner .nav .nav-btn{
+        display:inline-block;
+        background: var(--accent, #e73b3b);
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 12px;
+        box-shadow: 0 8px 18px rgba(231,59,59,0.18);
+        text-decoration: none;
+        font-weight: 700;
+        border: none;
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .header-inner .nav .nav-btn:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(231,59,59,0.20);
+      }
+      .header-inner .nav .nav-btn.active{
+        box-shadow: 0 12px 28px rgba(231,59,59,0.22);
+      }
+
+      /* Hero section */
+      .hero {
+        background: #fdecec;
+        padding: 2.8rem 1rem 3.2rem;
+        text-align: center;
+        position: relative;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 280px;
+      }
+      .hero .container {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+        padding: 0 1.5rem;
+        width: 100%;
+      }
+
+      .hero h1 { 
+        font-size: 2.2rem; 
+        margin: 0 0 0.8rem; 
+        color: #111; 
+        font-weight: 700;
+      }
+      .hero h1 .accent { 
+        color: var(--accent, #e73b3b); 
+        font-weight: 700; 
+      }
+      .hero p { 
+        max-width: 750px; 
+        margin: 0 auto 1.4rem; 
+        color: #333; 
+        line-height: 1.5;
+        font-size: 0.98rem;
+      }
+
+      /* Divider thin dengan diamonds di ujung */
+      .hero .divider{
+        width: 75%;
+        max-width: 650px;
+        height: 2px;
+        background: #e73b3b;
+        margin: 0 auto;
+        position: relative;
+        border-radius: 2px;
+      }
+      .hero .divider::before,
+      .hero .divider::after{
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 10px;
+        height: 10px;
+        background: #e73b3b;
+        border-radius: 2px;
+      }
+      .hero .divider::before{ left: -6px; }
+      .hero .divider::after{ right: -6px; }
+
+      /* Main content */
+      .main-wrapper {
+        max-width: 1100px;
+        margin: 2rem auto 3rem;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 1.4rem;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.6rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h3 {
+        color: #e73b3b;
+        font-size: 1.15rem;
+        margin: 0 0 1.2rem;
+        font-weight: 700;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+        text-align: left;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #f3f3f3;
+        font-size: 0.95rem;
+      }
+
+      .gender-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 0.6rem;
+      }
+      .gender-btn {
+        flex: 1;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background: #f2eaea;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+      }
+      .gender-btn.active {
+        background: #e73b3b;
+        color: #fff;
+        border-color: #e73b3b;
+      }
+
+      .btn-hitung {
+        display: block;
+        width: 100%;
+        padding: 0.7rem;
+        background: #e73b3b;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 1rem;
+        font-size: 0.95rem;
+      }
+      .btn-hitung:hover {
+        background: #d62e2e;
+      }
+
+      /* Sidebar results */
+      .results h4 {
+        color: #e73b3b;
+        font-size: 1rem;
+        margin: 0 0 1rem;
+        font-weight: 700;
+      }
+
+      .hasil-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .hasil-box {
+        flex: 1;
+        background: #f3f3f3;
+        padding: 1rem;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 700;
+        min-height: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .zscore {
+        color: #333;
+        font-size: 1.2rem;
+      }
+
+      .kategori {
+        color: #e73b3b;
+        font-size: 0.9rem;
+        margin-top: 0.4rem;
+      }
+
+      .indicator-ball {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ccc;
+        flex-shrink: 0;
+        transition: background 0.3s;
+      }
+
+      .indicator-ball.abnormal {
+        background: #e73b3b;
+      }
+
+      .indicator-ball.normal {
+        background: #ccc;
+      }
+
+      .kategori-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .kategori-list li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.6rem;
+        font-size: 0.9rem;
+        color: #333;
+      }
+      .kategori-bullet {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ccc;
+        margin-right: 0.8rem;
+        flex-shrink: 0;
+        transition: background 0.3s;
+      }
+      .kategori-bullet.active {
+        background: #e73b3b;
+      }
+
+      .note {
+        font-size: 0.8rem;
+        color: #999;
+        margin-top: 0.8rem;
+      }
+
+      /* Decorative background circles */
+      .decor-dots{
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .bg-dot{
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(231,59,59,0.14);
+        box-shadow: 0 8px 24px rgba(231,59,59,0.06);
+        transform: translateZ(0);
+      }
+      /* three decorative positions */
+      .bg-dot.d1{ width: 240px; height: 240px; left: -80px; top: 40px; }
+      .bg-dot.d2{ width: 180px; height: 180px; left: 50%; top: 8px; transform: translateX(-50%); }
+      .bg-dot.d3{ width: 260px; height: 260px; right: -60px; bottom: -50px; }
+
+      /* ensure content sits above the dots */
+      .header-inner, .main-wrapper, .footer-inner {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Header nav - red pill buttons like screenshot */
+      .header-inner .nav{
+        display:flex;
+        gap:12px;
+        align-items:center;
+      }
+      .header-inner .nav .nav-btn{
+        display:inline-block;
+        background: var(--accent, #e73b3b);
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 12px;
+        box-shadow: 0 8px 18px rgba(231,59,59,0.18);
+        text-decoration: none;
+        font-weight: 700;
+        border: none;
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .header-inner .nav .nav-btn:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(231,59,59,0.20);
+      }
+      .header-inner .nav .nav-btn.active{
+        box-shadow: 0 12px 28px rgba(231,59,59,0.22);
+      }
+
+      @media (max-width:720px){
+        .header-inner .nav{
+          gap:8px;
+          flex-wrap:wrap;
+          justify-content:flex-end;
+        }
+        .header-inner .nav .nav-btn{
+          padding:6px 12px;
+          font-size:0.9rem;
+        }
+      }
+
+      /* Footer styles (diterapkan sesuai permintaan) */
+      footer.site-footer{
+        background:#2b0920;
+        color:#cda8b3;
+        padding:26px 0;
+      }
+      .footer-inner{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        max-width:1100px;
+        margin:0 auto;
+        padding:0 16px;
+      }
+      .footer-left{
+        display:flex;
+        align-items:center;
+        gap:14px;
+        color:var(--accent);
+        font-weight:800;
+      }
+      .footer-left img{
+        height:120px;
+        width:auto;
+        display:block;
+      }
+      .footer-left h2{
+        margin:0;
+        color:var(--accent);
+        font-size:1.4rem;
+        font-weight:900;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .main-wrapper {
+          grid-template-columns: 1fr;
+          margin: 1.5rem auto 2rem;
+        }
+        .hero h1 { font-size: 1.8rem; }
+        .bg-dot.d1, .bg-dot.d3 { width: 140px; height: 140px; }
+        .bg-dot.d2 { width: 100px; height: 100px; }
+      }
+    </style>
+  </head>
+  <body>
+      <div class="decor-dots" aria-hidden="true">
+        <span class="bg-dot d1"></span>
+        <span class="bg-dot d2"></span>
+        <span class="bg-dot d3"></span>
+      </div>
+    <header class="site-header">
+			<div class="container header-inner">
+				<div class="logo-wrap">
+					  <img src="logo.png" alt="STUNTCARE logo" class="logo" />
+					<span class="brand">STUNTCARE</span>
+				</div>
+						<!-- hamburger toggle for small screens -->
+						<button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Buka menu">
+							<span class="hamburger">
+								<span></span>
+								<span></span>
+								<span></span>
+							</span>
+						</button>
+
+						<nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+        <a class="nav-btn" href="index.html">Beranda</a>
+        <a class="nav-btn" href="informasi.html">Informasi</a>
+        <a class="nav-btn" href="kalkulatorHZ.html">Kalkulator HAZ</a>
+        <a class="nav-btn" href="kalkulatorGIZI.html">Kalkulator Gizi</a>
+        <a class="nav-btn" href="aboutus.html">About Us</a>
+      </nav>
+			</div>
+		</header>
+
+    <main>
+      <section class="main-wrapper">
+        <div class="card">
+          <h3>Masukkan Data Diri Anak :</h3>
+
+          <div class="form-group">
+            <label for="nama">Nama anak:</label>
+            <input id="nama" type="text" placeholder="Masukkan nama anak" />
+          </div>
+
+          <div class="form-group">
+            <label for="umur">Umur (dalam bulan):</label>
+            <input id="umur" type="number" min="0" max="216" value="Masukkan Umur Anak" />
+          </div>
+
+          <div class="form-group">
+            <label>Jenis Kelamin:</label>
+            <div class="gender-buttons">
+              <button class="gender-btn active" data-gender="laki" id="g-laki">laki laki</button>
+              <button class="gender-btn" data-gender="perempuan" id="g-perempuan">perempuan</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tinggi">Tinggi Badan (cm):</label>
+            <input id="tinggi" type="number" min="0" step="0.1" value="Masukkan Tinggi Badan Anak" />
+          </div>
+
+          <button class="btn-hitung" id="hitung">Hitung</button>
+        </div>
+
+        <aside class="card results">
+          <h4>Kategori HAZ Score</h4>
+          
+          <div class="hasil-container">
+            <div class="hasil-box">
+              <div class="zscore" id="zscore-value">-</div>
+              <div class="kategori" id="kategori-value">-</div>
+            </div>
+          </div>
+
+          <ul class="kategori-list">
+            <li><span class="kategori-bullet" data-kategori="Sangat pendek"></span>Sangat pendek</li>
+            <li><span class="kategori-bullet" data-kategori="Pendek"></span>Pendek</li>
+            <li><span class="kategori-bullet" data-kategori="Normal"></span>Normal</li>
+            <li><span class="kategori-bullet" data-kategori="Tinggi"></span>Tinggi</li>
+          </ul>
+          <p class="note">Peringatan: Hasil kalkulasi ini hanya bersifat estimasi berdasarkan data pertumbuhan WHO. Untuk diagnosis dan penilaian tumbuh kembang yang lebih akurat, silakan konsultasikan ke tenaga kesehatan atau fasilitas layanan kesehatan terdekat.</p>
+        </aside>
+      </section>
+    </main>
+
+    
+    <footer class="site-footer">
+        <div class="footer-inner container">
+          <div class="footer-left" style="display:flex;align-items:center;gap:16px">
+            <img src="logo.png" alt="logo" style="height:120px;width:auto;flex-shrink:0"/>
+            <h2 style="margin:0;color:#e73b3b;font-size:1.4rem;font-weight:900">STUNTCARE</h2>
+          </div>
+          <div class="footer-right">
+            <small>WEB DEVELOPER:</small>
+            <ul style="list-style:none;padding:0;margin:0;font-size:12px;color:#b8a6b2">
+              <li>• Muh. Sulaiman</li>
+              <li>• Muh. Zaky Hasan</li>
+              <li>• Muh. Fadhil Asdaq</li>
+              <li>• Muh. Azhar Sumarlin</li>
+              <li>• Muh. Amin Sholeh tosepu</li>
+              <li>• Muh. Hajjaj Ramadhani azis</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    <script src="kalkulatorHAZ.js"></script>
+    <script>
+      let gender = 'laki';
+      const gLaki = document.getElementById('g-laki');
+      const gPerempuan = document.getElementById('g-perempuan');
+
+      gLaki.addEventListener('click', () => {
+        gender = 'laki';
+        gLaki.classList.add('active');
+        gPerempuan.classList.remove('active');
+      });
+      gPerempuan.addEventListener('click', () => {
+        gender = 'perempuan';
+        gPerempuan.classList.add('active');
+        gLaki.classList.remove('active');
+      });
+
+      document.getElementById('hitung').addEventListener('click', () => {
+        const nama = document.getElementById('nama').value || 'Anak';
+        const tinggi = parseFloat(document.getElementById('tinggi').value) || 0;
+        const umur = parseInt(document.getElementById('umur').value) || 0;
+
+        const hasil = hitungHAZScore(nama, tinggi, umur, gender);
+
+        // Tampilkan Z-score dan kategori
+        document.getElementById('zscore-value').textContent = hasil.hazScore;
+        document.getElementById('kategori-value').textContent = hasil.kategori;
+
+        // Reset semua bullet ke abu-abu
+        document.querySelectorAll('.kategori-bullet').forEach(bullet => {
+          bullet.classList.remove('active');
+        });
+
+        // Highlight bullet sesuai kategori
+        document.querySelectorAll('.kategori-bullet').forEach(bullet => {
+          if(bullet.dataset.kategori === hasil.kategori) {
+            bullet.classList.add('active');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

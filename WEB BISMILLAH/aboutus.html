@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - STUNTCARE</title>
+    <style>
+      :root{ --accent: #e73b3b; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #fdecec;
+        color: #222;
+      }
+
+      .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+            /* Header */
+      header.site-header {
+        background: transparent;
+        padding: 18px 0;
+      }
+      .header-inner {
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        border: 1px solid rgba(0,0,0,0.04);
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .brand img {
+        height: 48px;
+        width: auto;
+        display: block;
+      }
+      .brand span {
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .nav {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .nav a {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--accent);
+        box-shadow: 0 6px 16px rgba(231,59,59,0.12);
+        transition: all 0.2s;
+      }
+      .nav a:hover {
+        box-shadow: 0 8px 20px rgba(231,59,59,0.18);
+        transform: translateY(-2px);
+      }
+      .nav a.active {
+        box-shadow: 0 8px 20px rgba(231,59,59,0.18);
+      }
+
+
+      /* Decorative dots */
+      .decor-dots {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .bg-dot {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(231,59,59,0.14);
+        box-shadow: 0 8px 24px rgba(231,59,59,0.06);
+      }
+      .bg-dot.d1 { width: 240px; height: 240px; left: -80px; top: 80px; }
+      .bg-dot.d2 { width: 180px; height: 180px; left: 50%; top: 40px; transform: translateX(-50%); }
+      .bg-dot.d3 { width: 260px; height: 260px; right: -100px; bottom: -80px; }
+
+      /* Main content */
+      .main-wrapper {
+        max-width: 1100px;
+        margin: 3rem auto 4rem;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .sidebar-btn {
+        display: block;
+        padding: 12px 16px;
+        background: #fff;
+        border: 1px solid rgba(0,0,0,0.06);
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .sidebar-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+      }
+      .sidebar-btn:active {
+        background: var(--accent);
+        color: #fff;
+        transform: translateY(0);
+      }
+      .sidebar-btn.active {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(231,59,59,0.20);
+      }
+
+      /* Content section */
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .hero-title {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .hero-title h2 {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #222;
+        margin-bottom: 8px;
+      }
+      .hero-title h2 span {
+        color: var(--accent);
+      }
+
+      /* Profile card */
+      .profile-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        border: 1px solid rgba(0,0,0,0.06);
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .profile-photo {
+        width: 200px;
+        height: 200px;
+        background: #e9e9e9; /* Warna abu-abu */
+        border-radius: 12px;
+      }
+
+      .profile-info {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .profile-info-row {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .profile-info-row label {
+        font-weight: 800;
+        min-width: 100px;
+        color: #222;
+      }
+      .profile-info-row .value {
+        background: #e9e9e9;
+        padding: 8px 12px;
+        border-radius: 6px;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      /* Footer */
+      footer.site-footer {
+        background: #2b0920;
+        color: #cda8b3;
+        padding: 26px 0;
+        position: relative;
+        z-index: 2;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .footer-left img {
+        height: 120px;
+        width: auto;
+        display: block;
+      }
+      .footer-left h2 {
+        margin: 0;
+        color: var(--accent);
+        font-size: 1.4rem;
+        font-weight: 900;
+      }
+      .footer-right {
+        text-align: left;
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 900px) {
+        .main-wrapper { grid-template-columns: 1fr; padding: 0 12px; }
+        .bg-dot.d1 { display: none; }
+        .bg-dot.d3 { display: none; }
+      }
+      @media (max-width: 720px) {
+        .profile-card { grid-template-columns: 1fr; }
+        .profile-photo { width: 100%; }
+        .hero-title h2 { font-size: 1.5rem; }
+        .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+        .footer-right { text-align: center; }
+      }
+    </style>
+</head>
+<body>
+  <div class="decor-dots" aria-hidden="true">
+    <span class="bg-dot d1"></span>
+    <span class="bg-dot d2"></span>
+    <span class="bg-dot d3"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="logo" />
+        <span>STUNTCARE</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Beranda</a>
+        <a href="informasi.html">Informasi</a>
+        <a href="kalkulatorGIZI.html">Kalkulator Gizi</a>
+        <a href="kalkulatorHZ.html">Kalkulator HAZ</a>
+        <a class="active" href="aboutus.html">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="main-wrapper container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a class="sidebar-btn" href="#anggota1">MUH. AMIN SHOLEH TOSEPU</a>
+        <a class="sidebar-btn" href="#anggota2">MUH. FADHIL ASDAQ</a>
+        <a class="sidebar-btn" href="#anggota3">MUH. AZHAR SUMARLIN</a>
+        <a class="sidebar-btn" href="#anggota4">MUH. ZAKY HASAN</a>
+        <a class="sidebar-btn" href="#anggota5">MUH. SULAIMAN</a>
+        <a class="sidebar-btn" href="#anggota6">MUH. HAJJAJ RAMADHANI AZIS</a>
+      </aside>
+
+      <!-- Content -->
+      <div class="content">
+        <div class="hero-title">
+          <h2>Orang Baik Di Balik <span>STUNTCARE</span></h2>
+        </div>
+
+        <!-- Single Profile Card -->
+        <div class="profile-card" id="anggota1">
+          <div class="profile-photo"></div>
+          <div class="profile-info">
+            <div class="profile-info-row">
+              <label>Nama :</label>
+              <div class="value"></div>
+            </div>
+            <div class="profile-info-row">
+              <label>Nim :</label>
+              <div class="value"></div>
+            </div>
+            <div class="profile-info-row">
+              <label>Jurusan :</label>
+              <div class="value"></div>
+            </div>
+            <div class="profile-info-row">
+              <label>Fakultas :</label>
+              <div class="value"></div>
+            </div>
+            <div class="profile-info-row">
+              <label>Email :</label>
+              <div class="value"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+        <div class="footer-inner container">
+          <div class="footer-left" style="display:flex;align-items:center;gap:16px">
+            <img src="logo.png" alt="logo" style="height:120px;width:auto;flex-shrink:0"/>
+            <h2 style="margin:0;color:#e73b3b;font-size:1.4rem;font-weight:900">STUNTCARE</h2>
+          </div>
+          <div class="footer-right">
+        <small style="display:block;margin-bottom:8px;color:#cda8b3;font-weight:400;font-size:0.85rem">WEB DEVELOPER:</small>
+        <ul style="list-style:none;padding:0;margin:0;font-size:0.85rem;color:#cda8b3;text-align:left;font-weight:400">
+          <li>• Muh. Sulaiman</li>
+          <li>• Muh. Zaky Hasan</li>
+          <li>• Muh. Fadhil Asdaq</li>
+          <li>• Muh. Azhar Sumarlin</li>
+          <li>• Muh. Amin Sholeh tosepu</li>
+          <li>• Muh. Hajjaj Ramadhani azis</li>
+        </ul>
+      </div>
+        </div>
+      </footer>
+      <script>
+      const teamData = {
+        anggota1: {
+          nama: 'Muh. Amin Sholeh Tosepu',
+          nim: '13120240025',
+          jurusan: 'Sistem Informasi',
+          fakultas: 'Ilmu Komputer',
+          email: 'muhaminsholehtosepu8@gmail.com',
+          foto: 'AMIN.jpg'
+        },
+        anggota2: {
+          nama: 'Muh. Fadhil Asdaq',
+          nim: '13120240028',
+          jurusan: 'Sistem Informasi',
+          fakultas: 'Ilmu Komputer',
+          email: 'fadhilasdaq07@gmail.com',
+          foto: 'PADIL.jpg'
+        },
+        anggota3: {
+          nama: 'Muh. Azhar Sumarlin',
+          nim: '13120240061',
+          jurusan: 'Sistem Informasi',
+          fakultas: 'Ilmu Komputer',
+          email: 'azharcalu@gmail.com',
+          foto: 'AZHAR.jpg'
+        },
+        anggota4: {
+          nama: 'Muh. Zaky Hasan',
+          nim: '13120240043',
+          jurusan: 'Sistem Informasi',
+          fakultas: 'Ilmu Komputer',
+          email: 'zakyalera1@gmail.com',
+          foto: 'ZAKI.jpg'
+        },
+        anggota5: {
+          nama: 'Muh. Sulaiman',
+          nim: '13120240030',
+          jurusan: 'Sistem Informasi',
+          fakultas: 'Ilmu Komputer',
+          email: 'muhsulaiman.alamin@gmail.com',
+          foto: 'imam.jpg'
+        },
+        anggota6: {
+          nama: 'Muh. Hajjaj Ramadhani Azis',
+          nim: '13120240046',
+          jurusan: 'Sistem Informasi',
+          fakultas: 'Ilmu Komputer',
+          email: 'muhhajjajrmdhani@gmail.com',
+          foto: 'HAJJAJ.jpg'
+        }
+      };
+
+      document.querySelectorAll('.sidebar-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          const targetId = this.getAttribute('href').substring(1);
+          const data = teamData[targetId];
+          
+          if (data) {
+            document.querySelector('.profile-photo').style.backgroundImage = `url('${data.foto}')`;
+            document.querySelector('.profile-photo').style.backgroundSize = 'cover';
+            document.querySelector('.profile-photo').style.backgroundPosition = 'center';
+            
+            document.querySelectorAll('.profile-info-row .value')[0].textContent = data.nama;
+            document.querySelectorAll('.profile-info-row .value')[1].textContent = data.nim;
+            document.querySelectorAll('.profile-info-row .value')[2].textContent = data.jurusan;
+            document.querySelectorAll('.profile-info-row .value')[3].textContent = data.fakultas;
+            document.querySelectorAll('.profile-info-row .value')[4].textContent = data.email;
+          }
+        });
+      });
+
+      document.querySelectorAll('.sidebar-btn').forEach(btn => {
+    btn.classList.remove('active'); // Pastikan tidak ada tombol yang aktif
+});
+
+document.querySelector('.profile-photo').style.backgroundImage = ''; // Kosongkan gambar
+document.querySelector('.profile-photo').style.backgroundColor = '#e9e9e9'; // Setel latar belakang abu-abu
+
+// Kosongkan kolom bio
+document.querySelectorAll('.profile-info-row .value').forEach(value => {
+    value.textContent = ''; // Kosongkan semua kolom bio
+});
+
+      // Trigger first button on page load
+      // document.querySelector('.sidebar-btn').click();
+    </script>
+  </body>
+</html>
